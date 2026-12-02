@@ -72,7 +72,12 @@ export class AuthService {
   }
 
   private leerSesion(): Session | null {
-    const guardada = localStorage.getItem('sesion');
-    return guardada ? JSON.parse(guardada) : null;
+    // Si el dato guardado está corrupto o localStorage falla, se empieza sin sesión
+    try {
+      const guardada = localStorage.getItem('sesion');
+      return guardada ? JSON.parse(guardada) : null;
+    } catch {
+      return null;
+    }
   }
 }

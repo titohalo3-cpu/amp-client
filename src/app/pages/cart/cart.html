@@ -7,7 +7,7 @@
   <div class="carrito-lista">
     @for (item of cart.items(); track item.videogame.id) {
       <article class="linea" animate.enter="entrar">
-        <img [src]="item.videogame.imagen" [alt]="item.videogame.titulo" width="300" height="400" />
+        <img [src]="item.videogame.imagen" [alt]="item.videogame.titulo" width="300" height="400" loading="lazy" decoding="async" />
         <div class="linea-info">
           <h3><a [routerLink]="['/detalle', item.videogame.id]">{{ item.videogame.titulo }}</a></h3>
           <p class="meta">{{ item.videogame | precioFinal | currency: 'EUR' }} / unidad</p>

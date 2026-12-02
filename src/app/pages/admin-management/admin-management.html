@@ -84,7 +84,7 @@
           <tbody>
             @for (j of juegosFiltrados(); track j.id) {
               <tr>
-                <td><img class="mini-portada" [src]="j.imagen" alt="" width="300" height="400" /></td>
+                <td><img class="mini-portada" [src]="j.imagen" alt="" width="300" height="400" loading="lazy" decoding="async" /></td>
                 <td><a [routerLink]="['/detalle', j.id]">{{ j.titulo }}</a></td>
                 <td>{{ j.genero }}</td>
                 <td>{{ j | precioFinal | currency: 'EUR' }}</td>

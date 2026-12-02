@@ -14,7 +14,8 @@ async function crearUsuario(req, res) {
 async function login(req, res) {
   try {
     const usuario = await Usuario.findOne(
-      {"email":req.body.email, "password":req.body.password}
+      // String() evita inyección NoSQL: un cuerpo como {"password":{"$ne":null}} entraría sin clave
+      {"email":String(req.body.email), "password":String(req.body.password)}
     ).select('-password'); // nunca se devuelve la contraseña
     if (!usuario) return res.status(401).json({"status":"Usuario/clave invalida"});
     res.status(200).json(usuario);
@@ -26,7 +27,9 @@ async function login(req, res) {
 
 async function getUsuarios(req, res) {
   try {
-    const usuarios = await Usuario.find(req.query).select('-password'); // admite /usuarios?email=...
+    // Solo se permite filtrar por email: filtrar por password permitiría adivinar contraseñas
+    const filtro = req.query.email ? { email: String(req.query.email) } : {};
+    const usuarios = await Usuario.find(filtro).select('-password'); // admite /usuarios?email=...
     res.status(200).json(usuarios);
   } catch (err) {
     console.error("Error en getUsuarios:", err.message);
@@ -36,9 +39,13 @@ async function getUsuarios(req, res) {
 
 async function actualizarUsuario(req, res) {
   try {
+    // Solo los campos que usa la app (nombre en el perfil, rol en gestión): no se puede cambiar email ni contraseña por aquí
+    const cambios = {};
+    if (req.body.nombre !== undefined) cambios.nombre = String(req.body.nombre);
+    if (req.body.rol !== undefined) cambios.rol = String(req.body.rol);
     const updatedUsuario = await Usuario.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      cambios,
       { new: true }
     ).select('-password');
     if (!updatedUsuario) return res.status(404).json({"status":"Error usuario no encontrado"});

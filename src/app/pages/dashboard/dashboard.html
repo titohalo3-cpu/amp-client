@@ -58,7 +58,7 @@
     @for (t of topVendidos(); track t.juego.id; let i = $index) {
       <a class="top-ficha" [routerLink]="['/detalle', t.juego.id]">
         <b class="puesto">{{ i + 1 }}</b>
-        <img [src]="t.juego.imagen" [alt]="'Portada de ' + t.juego.titulo" width="300" height="400" />
+        <img [src]="t.juego.imagen" [alt]="'Portada de ' + t.juego.titulo" width="300" height="400" loading="lazy" decoding="async" />
         <div>
           <h3>{{ t.juego.titulo }}</h3>
           <p class="meta">{{ t.unidades }} uds. vendidas · ★ {{ t.juego.valoracion }}</p>

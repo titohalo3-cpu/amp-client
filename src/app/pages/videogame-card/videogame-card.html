@@ -1,6 +1,6 @@
 <article class="ficha">
   <a class="portada" [routerLink]="['/detalle', juego.id]" tabindex="-1">
-    <img [src]="juego.imagen" [alt]="'Portada de ' + juego.titulo" loading="lazy" width="300" height="400" />
+    <img [src]="juego.imagen" [alt]="'Portada de ' + juego.titulo" loading="lazy" decoding="async" width="300" height="400" />
     @if (juego.oferta > 0) {
       <span class="etiqueta">-{{ juego.oferta }}%</span>
     }

@@ -3,7 +3,6 @@ import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { Rol } from './models/user.interface';
 import { Cart } from './pages/cart/cart';
-import { Dashboard } from './pages/dashboard/dashboard';
 import { Login } from './pages/login/login';
 import { Profile } from './pages/profile/profile';
 import { Register } from './pages/register/register';
@@ -18,7 +17,13 @@ const gestores = { roles: ['admin', 'trabajador'] as Rol[] };
 export const routes: Routes = [
   { path: 'login', component: Login, title: 'Entrar · AmpClient' },
   { path: 'registro', component: Register, title: 'Registro · AmpClient' },
-  { path: 'dashboard', component: Dashboard, canActivate: [authGuard], title: 'Inicio · AmpClient' },
+  {
+    // Lazy loading: Chart.js solo se descarga al entrar en el inicio, no en el login
+    path: 'dashboard',
+    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
+    canActivate: [authGuard],
+    title: 'Inicio · AmpClient',
+  },
   { path: 'videojuegos', component: VideogameList, canActivate: [authGuard], title: 'Videojuegos · AmpClient' },
   { path: 'detalle/:id', component: VideogameDetail, canActivate: [authGuard], title: 'Detalle · AmpClient' },
   { path: 'carrito', component: Cart, canActivate: [authGuard], title: 'Carrito · AmpClient' },

@@ -2,7 +2,7 @@
   <a routerLink="/videojuegos" class="volver">← Volver al catálogo</a>
   <article class="detalle" animate.enter="entrar">
     <div class="detalle-portada">
-      <img [src]="j.imagen" [alt]="'Portada de ' + j.titulo" width="300" height="400" />
+      <img [src]="j.imagen" [alt]="'Portada de ' + j.titulo" width="300" height="400" fetchpriority="high" />
       @if (j.oferta > 0) {
         <span class="etiqueta grande">-{{ j.oferta }}%</span>
       }
